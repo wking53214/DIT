@@ -13,6 +13,34 @@ Deterministic **mediation proxy** for probabilistic generator text. Version `13.
 
 EXECUTED 2026-11-18 at `5e2e290`, Python 3.13, fresh environments. `pip install -e ".[dev]"` then `pytest`: 161 passed, 2 skipped (the two skipped modules need CNS). Re-run 2026-11-19 at `59e9b25`: 161 passed, 2 skipped. Re-run 2026-11-21 after the empty-gate-list change (no CNS installed): 166 passed, 2 skipped; the with-CNS run was not repeated. With the `cns` extra and `DIT_REQUIRE_CNS=1`, as CI's second job runs it: 196 passed, none skipped, at CNS `v4.0.0` (the pin then) and at `v4.1.0`. Re-run 2026-12-09 at `dbf10f5` with CNS `v4.4.0` (the current pin) and `DIT_REQUIRE_CNS=1`: 201 passed, none skipped. `python -m dit` and both `legacy/` scripts exit 0. The earlier line here ("196 passed", 2026-11-15) is the with-CNS count. Not run: CI itself, Python 3.11 and 3.12.
 
+## Quick start
+
+Checked 2026-12-09 in a throwaway copy of this branch (Python 3.13). Install from a clone with `pip install -e .` (no runtime dependencies). `evaluate()` judges text you already have and blocks nothing:
+
+```python
+from dit import evaluate
+
+verdict = evaluate("I think this might help.")
+print(verdict.passed, verdict.failures)   # False, three failure messages (identity, hedging, causality)
+print(evaluate("Throughput held because queue depth fell 22%.").passed)   # True
+```
+
+`run()` is the call that withholds failing text. It needs an async generator you supply:
+
+```python
+import asyncio
+from dit import DeterministicIntegrityTower, HashChainLedger
+
+async def generator(prompt: str) -> str:
+    return "Throughput held because queue depth fell 22%."
+
+tower = DeterministicIntegrityTower(generator, ledger=HashChainLedger())
+result = asyncio.run(tower.run("status"))
+print(result.status, result.parity, result.payload)   # Status.PASS 1.0 Throughput held ...
+```
+
+**Configuration.** `TowerConfig` (`src/dit/config.py`) is a frozen object passed as `config=`; the default is `HISTORICAL` and `FAST` turns pacing off. Fields: `max_attempts` (5), `pacing_enabled`, `target_latency_ms`, `pacing_coefficient`, `pacing_seconds_per_word`, `max_pause_seconds`, `loop_scope` (`RUN` or `INSTANCE`), `loop_cache_entries`, `loop_cache_ttl_seconds`, `max_delta_chars` and `max_prompt_chars`. Bad values raise `ValueError`. The signing key comes from `DIT_STASIS_KEY` and its label from `DIT_STASIS_KEY_ID`, read only by `StasisSigner.from_env()`. The `cns` extra is pinned to CNS tag `v4.4.0` in `pyproject.toml`.
+
 ## 1. Pipeline Position & Role
 
 **OUTPUT INTEGRITY** (post-generation, pre-downstream-trust). Complements Conservation Kernel (transformation conservation) and ANVIL (execution lineage). Consumed by [`sentinel_os`](https://github.com/wking53214/sentinel_os) `epistemic/dit_gate.py` (pinned to the tag `V0.1.0`, commit `a690dc3`; evaluate() API; this line used to name `26cee7b9`). **Not** a stage in the observe-perceive orchestrator chain.

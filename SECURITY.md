@@ -27,6 +27,10 @@ evidence that it was released under a known gate configuration.
   constrain what the generator does, sees, or sends elsewhere.
 - **Semantic truth.** Gates are lexical. Text that satisfies every gate can
   still be wrong.
+- **A caller who goes around the tower.** Only `run()` withholds failing
+  text. `evaluate()` blocks nothing, a caller can use the generator
+  directly or ignore a verdict, and a tower built with a custom `gates=`
+  list checks only those gates, so that list can be weaker than the default.
 
 ## Operating requirements
 
