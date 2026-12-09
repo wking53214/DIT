@@ -136,6 +136,12 @@ deliberate and load-bearing: a consumer that audits stored text with
 released that text, or the audit trail disagrees with itself.
 `test_tower_and_evaluate_agree` pins it.
 
+The verdict is deterministic for the same text and rules. The released
+result is not byte for byte repeatable: a ledger entry carries a
+`time.time()` timestamp unless a `clock` is passed to `HashChainLedger`,
+`latency_ms` varies between runs, and a tower with no signer signs with a
+random key made for that process.
+
 ## Extending
 
 Add a gate by satisfying the `Gate` protocol — a `name` and a

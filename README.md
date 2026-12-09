@@ -1,6 +1,6 @@
 # DIT, Deterministic Integrity Tower
 
-Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `Tower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain.
+Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `Tower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain. "Deterministic" holds only for the same text, key and clock: each ledger hash includes a `time.time()` timestamp (unless a clock is passed in), `latency_ms` varies between runs, and a tower built without a signer signs with a random key made for that process.
 
 ## Role Within ≡TACK
 
@@ -8,10 +8,38 @@ Deterministic **mediation proxy** for probabilistic generator text. Version `13.
 - **Authority matrix.** Evaluation (heuristic gates), evidence generation (HMAC signature, optional hash chain). It does not define policy, authorize, or authenticate a caller. The HMAC key is one symmetric key, so a signature shows integrity under that key, not who signed.
 - **Does not own.** Policy, authorization, truth of the generator's claims, or transformation conservation (Conservation Kernel).
 - **Depends on.** See `pyproject.toml` (not re-listed here). The README states a CNS connection is optional (section 8).
-- **Depended on by.** sentinel_os `epistemic/dit_gate.py` (checked 2026-11-18 at sentinel_os `55aa6b7`). It pins this repository at the tag `V0.1.0`, commit `a690dc3`, which is on main and 27 commits behind it. It calls `evaluate()` with two gates (hedging and semantic contamination) and does not use the tower, the signer or the ledger. Its default mode is `record`: the verdict is written beside the governance decision and never changes it, and if DIT cannot be imported it records "unavailable" and carries on.
+- **Depended on by.** sentinel_os `epistemic/dit_gate.py` (checked 2026-11-18 at sentinel_os `55aa6b7`). It pins this repository at the tag `V0.1.0`, commit `a690dc3`, which is on main and 45 commits behind it (counted 2026-12-09 against main `dbf10f5`; the count grows with every merge). It calls `evaluate()` with two gates (hedging and semantic contamination) and does not use the tower, the signer or the ledger. Its default mode is `record`: the verdict is written beside the governance decision and never changes it, and if DIT cannot be imported it records "unavailable" and carries on.
 - **Fail behavior.** Closed: failing gates do not emit unsealed text, and refusal is a value (`TowerResult.status`). Gates are regex and heuristic, so false positives and negatives exist. One default is open (EXECUTED 2026-11-18). A tower built with no `signer` signs with a random key made for that one process (key id `ephemeral-...`, and `metadata["ephemeral_signature"]` is true), so its signatures cannot be checked once the process ends. A tower given an empty gate list is refused with a `ValueError` (changed 2026-11-21; before, it released any text). A lasting key is used only when the caller passes `StasisSigner.from_env()`, which reads it from an environment variable with no HSM and raises `MissingSigningKey` when it is absent.
 
-EXECUTED 2026-11-18 at `5e2e290`, Python 3.13, fresh environments. `pip install -e ".[dev]"` then `pytest`: 161 passed, 2 skipped (the two skipped modules need CNS). Re-run 2026-11-19 at `59e9b25`: 161 passed, 2 skipped. Re-run 2026-11-21 after the empty-gate-list change (no CNS installed): 166 passed, 2 skipped; the with-CNS run was not repeated. With the `cns` extra and `DIT_REQUIRE_CNS=1`, as CI's second job runs it: 196 passed, none skipped, at CNS `v4.0.0` (the pin then) and at `v4.1.0`. `python -m dit` and both `legacy/` scripts exit 0. The earlier line here ("196 passed", 2026-11-15) is the with-CNS count. Not run: CI itself, Python 3.11 and 3.12.
+EXECUTED 2026-11-18 at `5e2e290`, Python 3.13, fresh environments. `pip install -e ".[dev]"` then `pytest`: 161 passed, 2 skipped (the two skipped modules need CNS). Re-run 2026-11-19 at `59e9b25`: 161 passed, 2 skipped. Re-run 2026-11-21 after the empty-gate-list change (no CNS installed): 166 passed, 2 skipped; the with-CNS run was not repeated. With the `cns` extra and `DIT_REQUIRE_CNS=1`, as CI's second job runs it: 196 passed, none skipped, at CNS `v4.0.0` (the pin then) and at `v4.1.0`. Re-run 2026-12-09 at `dbf10f5` with CNS `v4.4.0` (the current pin) and `DIT_REQUIRE_CNS=1`: 201 passed, none skipped. `python -m dit` and both `legacy/` scripts exit 0. The earlier line here ("196 passed", 2026-11-15) is the with-CNS count. Not run: CI itself, Python 3.11 and 3.12.
+
+## Quick start
+
+Checked 2026-12-09 in a throwaway copy of this branch (Python 3.13). Install from a clone with `pip install -e .` (no runtime dependencies). `evaluate()` judges text you already have and blocks nothing:
+
+```python
+from dit import evaluate
+
+verdict = evaluate("I think this might help.")
+print(verdict.passed, verdict.failures)   # False, three failure messages (identity, hedging, causality)
+print(evaluate("Throughput held because queue depth fell 22%.").passed)   # True
+```
+
+`run()` is the call that withholds failing text. It needs an async generator you supply:
+
+```python
+import asyncio
+from dit import DeterministicIntegrityTower, HashChainLedger
+
+async def generator(prompt: str) -> str:
+    return "Throughput held because queue depth fell 22%."
+
+tower = DeterministicIntegrityTower(generator, ledger=HashChainLedger())
+result = asyncio.run(tower.run("status"))
+print(result.status, result.parity, result.payload)   # Status.PASS 1.0 Throughput held ...
+```
+
+**Configuration.** `TowerConfig` (`src/dit/config.py`) is a frozen object passed as `config=`; the default is `HISTORICAL` and `FAST` turns pacing off. Fields: `max_attempts` (5), `pacing_enabled`, `target_latency_ms`, `pacing_coefficient`, `pacing_seconds_per_word`, `max_pause_seconds`, `loop_scope` (`RUN` or `INSTANCE`), `loop_cache_entries`, `loop_cache_ttl_seconds`, `max_delta_chars` and `max_prompt_chars`. Bad values raise `ValueError`. The signing key comes from `DIT_STASIS_KEY` and its label from `DIT_STASIS_KEY_ID`, read only by `StasisSigner.from_env()`. The `cns` extra is pinned to CNS tag `v4.4.0` in `pyproject.toml`.
 
 ## 1. Pipeline Position & Role
 
@@ -49,7 +77,7 @@ Lineage: CITADEL regex enforcer → this tower. CITADEL remains an archive.
 | Gap | Detail |
 |---|---|
 | Pattern uncalibrated | `GSA_V13_PATTERNS` / default rules, linguistic, not empirically calibrated on a labeled corpus shipped here. |
-| Sentinel pin | sentinel_os pins the tag `V0.1.0` (commit `a690dc3`, on main), so a squash merge can no longer make the pin unreachable. The pin is 27 commits behind main; none of those commits changes `evaluate.py` or `gates.py`, the files that consumer relies on. Checked 2026-11-18. This row used to say sentinel_os pins a branch SHA. |
+| Sentinel pin | sentinel_os pins the tag `V0.1.0` (commit `a690dc3`, on main), so a squash merge can no longer make the pin unreachable. The pin is 45 commits behind main (counted 2026-12-09 at `dbf10f5`; it was 27 on 2026-11-18). One of those commits, `80fe8a7` (2026-11-19), changes `evaluate.py`: the gates read a folded copy of the text so invisible characters and lookalike letters no longer hide a hedge. None changes `gates.py`. The sentinel_os pin itself (`V0.1.0`) was re-read on 2026-12-09 and is unchanged. This row used to say sentinel_os pins a branch SHA. |
 | HMAC key in env | `KEY_ENV_VAR`; no HSM. Used only when `StasisSigner.from_env()` is passed in; the default signer is a throwaway key (see "Fail behavior" above). |
 | Dual ledgers | DIT's HashChainLedger is not sentinel_os Postgres and not observe-perceive ExecutionLedger. |
 | Async generator required | Caller supplies `async def generator(prompt) -> str`. |
@@ -123,4 +151,5 @@ head outside the ledger.
 
 Without CNS installed, the connector's functions raise `CnsNotInstalled` with
 the install command. Nothing else in DIT changes. The command that message prints is
-still the bare form warned about above; it is in the source code and was not changed here.
+the git URL form, `pip install 'dit[cns] @ git+https://github.com/wking53214/dit.git@main'` (`INSTALL_HINT` in
+`src/dit/cns_connector.py`), not the bare form warned about above.
