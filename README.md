@@ -1,6 +1,6 @@
 # DIT, Deterministic Integrity Tower
 
-Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `Tower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain.
+Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `Tower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain. "Deterministic" holds only for the same text, key and clock: each ledger hash includes a `time.time()` timestamp (unless a clock is passed in), `latency_ms` varies between runs, and a tower built without a signer signs with a random key made for that process.
 
 ## Role Within ≡TACK
 
@@ -123,4 +123,5 @@ head outside the ledger.
 
 Without CNS installed, the connector's functions raise `CnsNotInstalled` with
 the install command. Nothing else in DIT changes. The command that message prints is
-still the bare form warned about above; it is in the source code and was not changed here.
+the git URL form, `pip install 'dit[cns] @ git+https://github.com/wking53214/dit.git@main'` (`INSTALL_HINT` in
+`src/dit/cns_connector.py`), not the bare form warned about above.
