@@ -15,8 +15,8 @@ prompt
   ├─► gate stack, on the raw payload
   │      ├─ IdentityGate            G6      retryable
   │      ├─ HedgingGate             G3      retryable
-  │      ├─ CausalityGate           —       retryable
-  │      └─ SemanticContamination   epi     TERMINAL — short-circuits
+  │      ├─ CausalityGate           -       retryable
+  │      └─ SemanticContamination   epi     TERMINAL, short-circuits
   │
   ├─► StructureNormalizer                   release-time rewrite
   ├─► KineticGovernor                       paced release, 0.815
@@ -65,8 +65,8 @@ Asking for a re-render returns the same unevidenced claim with the marker
 filed off, which is strictly worse: the tower would have laundered it.
 
 So the transaction ends, the ledger records `TERMINAL_BREACH`, and the
-caller decides. This is the bedrock axiom from the DIT-era gate — *Truth >
-Optics* — expressed as control flow.
+caller decides. This is the bedrock axiom from the DIT-era gate, *Truth >
+Optics*, expressed as control flow.
 
 ## Scoping the oscillation guard
 
@@ -84,7 +84,7 @@ neither scope can leak.
 
 Digests, never payloads. A record carries the prompt digest, the payload
 digest, the stasis checksum, the status, the parity and the failure
-reasons — enough to prove which text was released, not enough to reproduce
+reasons: enough to prove which text was released, not enough to reproduce
 it. A tower governing regulated or personal text must not turn its audit
 trail into a second copy of the data.
 
@@ -95,8 +95,8 @@ and the chain would still verify.
 
 ## Concurrency
 
-Concurrent, not parallel. Every await point yields — the generator call and
-the kinetic pause — so transactions on one event loop interleave rather
+Concurrent, not parallel. Every await point yields (the generator call and
+the kinetic pause), so transactions on one event loop interleave rather
 than queue. For a component whose cost is dominated by waiting on an
 upstream inference endpoint, that is the right shape.
 
@@ -114,8 +114,10 @@ cross-process guard means Redis, and a library that requires Redis is a
 service.
 
 **The ledger is in-memory.** `HashChainLedger` holds its chain in a list.
-Durable custody is the job of the Sentinel OS ledger stage downstream; DIT
-seals a transaction, it does not store it forever.
+Keeping it is the caller's job; none of the consumers named in the README
+stores DIT ledger records (checked 2026-12-10; sentinel_os calls only
+`evaluate()`). DIT seals a transaction, it does not
+store it.
 
 **Gates are lexical.** They match patterns, not meaning. `CausalityGate`
 accepts "revenue rose 3%" and also accepts "3 people disagreed", because
@@ -144,7 +146,7 @@ random key made for that process.
 
 ## Extending
 
-Add a gate by satisfying the `Gate` protocol — a `name` and a
+Add a gate by satisfying the `Gate` protocol: a `name` and a
 `check(text) -> GateResult`. Set `severity=Severity.TERMINAL` if the
 failure is not the kind a re-render can repair. Pass the stack in:
 

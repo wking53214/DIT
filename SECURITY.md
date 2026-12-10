@@ -7,11 +7,14 @@ issue for a vulnerability.
 
 ## What DIT protects
 
-The integrity of text released by a probabilistic generator, and the
-evidence that it was released under a known gate configuration.
+The integrity of text released by a probabilistic generator. Neither the
+signature nor the ledger record names the gate configuration the text
+passed under.
 
-- **Stasis signatures** (HMAC-SHA256, key ID recorded) prove a payload is the one that
-  passed the gates.
+- **Stasis signatures** (HMAC-SHA256, key ID recorded) show a payload is
+  unchanged since a holder of the key signed it. The tag covers the payload
+  string only, every verifier holds the same key and can sign any text, so it
+  does not prove which gates the payload passed or who signed it.
 - **The hash chain** (SHA-256, canonical JSON) makes edits to the
   transaction record detectable. Detecting tail truncation or wholesale
   replacement requires comparing against a recorded head
@@ -34,8 +37,9 @@ evidence that it was released under a known gate configuration.
 
 ## Operating requirements
 
-**Set `DIT_STASIS_KEY`.** A tower constructed without a signer generates a
-process-local key and marks results `ephemeral_signature: true`. Those
+**Set `DIT_STASIS_KEY` and pass `StasisSigner.from_env()` as the tower's
+`signer`.** The tower does not read the variable itself. A tower constructed
+without a signer generates a process-local key and marks results `ephemeral_signature: true`. Those
 signatures cannot be verified after a restart or by another process.
 
 **Never use the GSA v13.0 key.** `b"GSA_ADAMANTIUM_CORE_STASIS_SIGNATURE_815"`

@@ -5,11 +5,11 @@ repository are recovery versus reconstruction.
 
 ## The name
 
-**DIT — Deterministic Integrity Tower.** The expansion is not inferred. It
+**DIT: Deterministic Integrity Tower.** The expansion is not inferred. It
 appears in the class docstring of the recovered engine:
 
 > `Deterministic Integrity Tower (DIT) Core Engine.`
-> — `CitadelProcessor`, GSA v13.0
+> (`CitadelProcessor`, GSA v13.0)
 
 and in the engine's own banner and terminal error:
 
@@ -33,15 +33,15 @@ independent context (source 3) attests the name and the epistemic layer.
 
 ## Recovered, verbatim
 
-- `legacy/gsa_v13_citadel_processor.py` — the complete v13.0 engine from
+- `legacy/gsa_v13_citadel_processor.py`: the complete v13.0 engine from
   source 1, including its simulation runner. It executes and reproduces the
   historical behaviour, collapse included.
-- `legacy/dpr_runtime.py` — the complete Deterministic Policy Runtime from
+- `legacy/dpr_runtime.py`: the complete Deterministic Policy Runtime from
   source 5. It executes as found. The only change from the archived text is
   the substitution of ordinary spaces for the non-breaking spaces the Takeout
   exporter rendered indentation as; without it the file is not valid Python.
   No logic was touched.
-- `GSA_V13_PATTERNS` in `src/dit/rules.py` — the five regex patterns,
+- `GSA_V13_PATTERNS` in `src/dit/rules.py`: the five regex patterns,
   character for character, with the original G-stratum comments.
 - The 0.815 kinetic coefficient, the 15 ms latency floor, the 200 ms pause
   ceiling, the 5-attempt budget, and the `1.0000` parity scalar.
@@ -78,7 +78,7 @@ trailing `d` in "optimized" defeats the word boundary, so nothing is
 rewritten. The illustration is wrong.
 
 The finding is still worth acting on. Against the v13.0 rule set the
-ordering is harmless — none of the eight prohibited verbs is a pronoun, a
+ordering is harmless: none of the eight prohibited verbs is a pronoun, a
 hedge, a causal connective, or a digit, so the rewrite cannot change a gate
 outcome. But that is a property of one rule set, not of the design, and the
 whole point of making rules injectable is that deployments will write their
@@ -103,7 +103,7 @@ exceptions, and the rest failed on syntax or name errors.
 
 `GSA-2` no longer exists. Its GitHub repository is empty and its artifacts are
 gone. When the archive was re-examined in September 2026 the DPR runtime was
-the one piece of it that could be identified with confidence — and the
+the one piece of it that could be identified with confidence, and the
 activity record carrying it is tagged to the **DIT** notebook, not to any
 notebook of its own.
 
@@ -118,7 +118,7 @@ treated as lost.
 Two findings, both pinned by `tests/test_dpr_runtime.py`:
 
 **The risk gate is unreachable.** `evaluate_policy` accumulates three weights
-— identity 0.15, courtesy 0.10, long payload 0.20 — against a
+(identity 0.15, courtesy 0.10, long payload 0.20) against a
 `MAX_RISK_THRESHOLD` of 0.80. The weights sum to 0.45. No input can reach the
 threshold, so `RISK_THRESHOLD_EXCEEDED` is dead code and the runtime's only
 live rejection path is its empty-input check. Read casually, the function
@@ -128,7 +128,7 @@ appears to refuse high-risk input. It cannot.
 takes its signing key as a constructor argument and its own entrypoint
 generates one with `secrets.token_bytes(32)`. The v13.0 engine that followed
 it three weeks later carries `GSA_ADAMANTIUM_CORE_STASIS_SIGNATURE_815`
-hardcoded — the defect `dit.signing` now refuses by value. The lineage did not
+hardcoded, the defect `dit.signing` now refuses by value. The lineage did not
 move monotonically toward better practice on this point; it moved away and
 back.
 
@@ -136,5 +136,5 @@ back.
 
 `13.1.0`. The major version is the recovered engine's (`GSA v13.0`); the
 minor marks the remediation pass. This is not a claim of continuous version
-history — there is none — it is a statement about what the code descends
+history (there is none); it is a statement about what the code descends
 from.
