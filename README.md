@@ -1,6 +1,6 @@
 # DIT, Deterministic Integrity Tower
 
-Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `Tower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain. "Deterministic" holds only for the same text, key and clock: each ledger hash includes a `time.time()` timestamp (unless a clock is passed in), `latency_ms` varies between runs, and a tower built without a signer signs with a random key made for that process.
+Deterministic **mediation proxy** for probabilistic generator text. Version `13.1.0` (`src/dit`). Text that cannot satisfy the gate stack does not leave the tower when it is sent through `DeterministicIntegrityTower.run()`, and only for the gates that tower was built with (a custom gate list can be weaker). `evaluate()` blocks nothing, and a caller can still use the generator directly or ignore a verdict. Text that can leaves normalized, paced, signed, and optionally sealed on a hash chain. "Deterministic" holds only for the same text, key and clock: each ledger hash includes a `time.time()` timestamp (unless a clock is passed in), `latency_ms` varies between runs, and a tower built without a signer signs with a random key made for that process.
 
 ## Role Within ≡TACK
 
@@ -8,10 +8,10 @@ Deterministic **mediation proxy** for probabilistic generator text. Version `13.
 - **Authority matrix.** Evaluation (heuristic gates), evidence generation (HMAC signature, optional hash chain). It does not define policy, authorize, or authenticate a caller. The HMAC key is one symmetric key, so a signature shows integrity under that key, not who signed.
 - **Does not own.** Policy, authorization, truth of the generator's claims, or transformation conservation (Conservation Kernel).
 - **Depends on.** See `pyproject.toml` (not re-listed here). The README states a CNS connection is optional (section 8).
-- **Depended on by.** sentinel_os `epistemic/dit_gate.py` (checked 2026-11-18 at sentinel_os `55aa6b7`). It pins this repository at the tag `V0.1.0`, commit `a690dc3`, which is on main and 45 commits behind it (counted 2026-12-09 against main `dbf10f5`; the count grows with every merge). It calls `evaluate()` with two gates (hedging and semantic contamination) and does not use the tower, the signer or the ledger. Its default mode is `record`: the verdict is written beside the governance decision and never changes it, and if DIT cannot be imported it records "unavailable" and carries on.
+- **Depended on by.** sentinel_os `epistemic/dit_gate.py` (checked 2026-12-10 at sentinel_os `f7e81e9`). Its `sentinel_os/requirements.txt` pins this repository at commit `80fe8a7` (on main, 17 commits behind it at `dbf86ba`; the count grows with every merge); it pinned the tag `V0.1.0` (`a690dc3`) until sentinel_os commit `a143a7e` (2026-12-09). It calls `evaluate()` with two gates (hedging and semantic contamination) and does not use the tower, the signer or the ledger. Its default mode is `record`: the verdict is written beside the governance decision and never changes it, and if DIT cannot be imported it records "unavailable" and carries on. Two other consumers, checked 2026-12-10: CNS's `chains/full_chain.py` and `chains/ecology_answer.py` wrap DIT gates in `dit.cns_connector.CnsGate`, and CNS's `.github/workflows/chains.yml` checks out DIT main with no pin; observe-perceive's CNS demo (`examples/cns_demo/fixture_dit.py`) imports `dit` and `dit.cns_connector`, pinned in its `requirements-demo.txt` at `c801374` (31 commits behind DIT main at `dbf86ba`). None of the three uses the signer or the ledger.
 - **Fail behavior.** Closed: failing gates do not emit unsealed text, and refusal is a value (`TowerResult.status`). Gates are regex and heuristic, so false positives and negatives exist. One default is open (EXECUTED 2026-11-18). A tower built with no `signer` signs with a random key made for that one process (key id `ephemeral-...`, and `metadata["ephemeral_signature"]` is true), so its signatures cannot be checked once the process ends. A tower given an empty gate list is refused with a `ValueError` (changed 2026-11-21; before, it released any text). A lasting key is used only when the caller passes `StasisSigner.from_env()`, which reads it from an environment variable with no HSM and raises `MissingSigningKey` when it is absent.
 
-EXECUTED 2026-11-18 at `5e2e290`, Python 3.13, fresh environments. `pip install -e ".[dev]"` then `pytest`: 161 passed, 2 skipped (the two skipped modules need CNS). Re-run 2026-11-19 at `59e9b25`: 161 passed, 2 skipped. Re-run 2026-11-21 after the empty-gate-list change (no CNS installed): 166 passed, 2 skipped; the with-CNS run was not repeated. With the `cns` extra and `DIT_REQUIRE_CNS=1`, as CI's second job runs it: 196 passed, none skipped, at CNS `v4.0.0` (the pin then) and at `v4.1.0`. Re-run 2026-12-09 at `dbf10f5` with CNS `v4.4.0` (the current pin) and `DIT_REQUIRE_CNS=1`: 201 passed, none skipped. `python -m dit` and both `legacy/` scripts exit 0. The earlier line here ("196 passed", 2026-11-15) is the with-CNS count. Not run: CI itself, Python 3.11 and 3.12.
+EXECUTED 2026-11-18 at `5e2e290`, Python 3.13, fresh environments. `pip install -e ".[dev]"` then `pytest`: 161 passed, 2 skipped (the two skipped modules need CNS). Re-run 2026-11-19 at `59e9b25`: 161 passed, 2 skipped. Re-run 2026-11-21 after the empty-gate-list change (no CNS installed): 166 passed, 2 skipped; the with-CNS run was not repeated. With the `cns` extra and `DIT_REQUIRE_CNS=1`, as CI's second job runs it: 196 passed, none skipped, at CNS `v4.0.0` (the pin then) and at `v4.1.0`. Re-run 2026-12-09 at `dbf10f5` with CNS `v4.4.0` (the current pin) and `DIT_REQUIRE_CNS=1`: 201 passed, none skipped. `python -m dit` and both `legacy/` scripts exit 0. The earlier line here ("196 passed", 2026-11-15) is the with-CNS count. CI (`.github/workflows/tests.yml`) runs `pytest` on Python 3.11, 3.12 and 3.13 and the CNS job on 3.11 and 3.12; run `48412128655` on `dbf86ba` (2026-12-09) passed all five jobs, with 166 passed, 2 skipped in the 3.11 test job and 201 passed in the 3.12 CNS job.
 
 ## Quick start
 
@@ -43,7 +43,7 @@ print(result.status, result.parity, result.payload)   # Status.PASS 1.0 Throughp
 
 ## 1. Pipeline Position & Role
 
-**OUTPUT INTEGRITY** (post-generation, pre-downstream-trust). Complements Conservation Kernel (transformation conservation) and ANVIL (execution lineage). Consumed by [`sentinel_os`](https://github.com/wking53214/sentinel_os) `epistemic/dit_gate.py` (pinned to the tag `V0.1.0`, commit `a690dc3`; evaluate() API; this line used to name `26cee7b9`). **Not** a stage in the observe-perceive orchestrator chain.
+**OUTPUT INTEGRITY** (post-generation, pre-downstream-trust). Complements Conservation Kernel (transformation conservation) and ANVIL (execution lineage). Consumed by [`sentinel_os`](https://github.com/wking53214/sentinel_os) `epistemic/dit_gate.py` (pinned to commit `80fe8a7`; evaluate() API). **Not** a stage in the observe-perceive orchestrator chain.
 
 ```text
 generator → oscillation guard → gate stack → normalizer → kinetic governor → HMAC-SHA256 signer (key ID recorded) → optional HashChainLedger → TowerResult
@@ -61,7 +61,7 @@ Assembly of recovered GSA v13 Citadel processor + Deterministic Policy Runtime, 
 
 Gates (`FULL_STACK` / `GSA_V13_STACK`): Identity, Hedging, Causality, Semantic contamination, independent predicates over **raw generated text**. The default stack is GSA_V13_STACK (identity, hedging, causality); pass gates=build_stack(rules, FULL_STACK) to add the terminal semantic contamination gate. Retry with instructional delta up to a budget. `run()` returns refusal values; `run_strict()` raises (`TowerCollapse`) for the historical GSA v13 contract.
 
-`StasisSigner.from_env()` HMAC-SHA256, key from `DIT_STASIS_KEY`, key ID from `DIT_STASIS_KEY_ID`. Missing key → `MissingSigningKey`. `HashChainLedger.verify()` recomputes; tamper → `LedgerTampered`. `KineticGovernor` paces release. `OscillationGuard` SHA-256 digests bounded loops.
+`StasisSigner.from_env()` HMAC-SHA256, key from `DIT_STASIS_KEY`, key ID from `DIT_STASIS_KEY_ID`. Missing key → `MissingSigningKey`. `HashChainLedger.verify()` recomputes every digest and returns `False` on tamper; `require_intact()` raises `LedgerTampered`. The chain is a Python list in memory, lost when the process ends, and its digests are unkeyed SHA-256, so anyone who can edit the list can recompute a consistent chain: it shows tampering only against a head kept somewhere trusted. The HMAC signature covers the released payload string only, not the gate list, rules, status or time, and anyone holding the key can sign any text. `KineticGovernor` paces release. `OscillationGuard` SHA-256 digests bounded loops.
 
 Lineage: CITADEL regex enforcer → this tower. CITADEL remains an archive.
 
@@ -77,7 +77,7 @@ Lineage: CITADEL regex enforcer → this tower. CITADEL remains an archive.
 | Gap | Detail |
 |---|---|
 | Pattern uncalibrated | `GSA_V13_PATTERNS` / default rules, linguistic, not empirically calibrated on a labeled corpus shipped here. |
-| Sentinel pin | sentinel_os pins the tag `V0.1.0` (commit `a690dc3`, on main), so a squash merge can no longer make the pin unreachable. The pin is 45 commits behind main (counted 2026-12-09 at `dbf10f5`; it was 27 on 2026-11-18). One of those commits, `80fe8a7` (2026-11-19), changes `evaluate.py`: the gates read a folded copy of the text so invisible characters and lookalike letters no longer hide a hedge. None changes `gates.py`. The sentinel_os pin itself (`V0.1.0`) was re-read on 2026-12-09 and is unchanged. This row used to say sentinel_os pins a branch SHA. |
+| Sentinel pin | sentinel_os pins commit `80fe8a7` (2026-11-19, on main), which makes the gates read a folded copy of the text so invisible characters and lookalike letters no longer hide a hedge. Until sentinel_os commit `a143a7e` (2026-12-09) it pinned the tag `V0.1.0` (`a690dc3`), which predates that fix. The pin is 17 commits behind main at `dbf86ba`, and none of those commits changes `evaluate.py`, `gates.py` or `fold.py`. Re-read 2026-12-10. |
 | HMAC key in env | `KEY_ENV_VAR`; no HSM. Used only when `StasisSigner.from_env()` is passed in; the default signer is a throwaway key (see "Fail behavior" above). |
 | Dual ledgers | DIT's HashChainLedger is not sentinel_os Postgres and not observe-perceive ExecutionLedger. |
 | Async generator required | Caller supplies `async def generator(prompt) -> str`. |
@@ -86,7 +86,7 @@ Lineage: CITADEL regex enforcer → this tower. CITADEL remains an archive.
 
 ## 5. Core Invariants & Guarantees
 
-Fail-closed: failing gates do not emit unsealed text. Recomputation of ledger hashes. Signing required when signer configured. Refusal is a value (`TowerResult.status`), not a log line.
+Fail-closed: failing gates do not emit unsealed text. Recomputation of ledger hashes. Every released payload is signed; without a configured signer, with a random per-process key. Refusal is a value (`TowerResult.status`), not a log line.
 
 ## 6. Inputs, Outputs & Type Contracts
 
@@ -99,11 +99,12 @@ from dit import DeterministicIntegrityTower, HashChainLedger, StasisSigner, Towe
 
 ```text
 CITADEL (archive regex)  →  DIT tower
-                              ├─ sentinel_os epistemic/dit_gate.py  (LIVE: imported at tag V0.1.0; evaluate() only, record mode by default)
-                              └─ observe-perceive                   (not imported)
+                              ├─ sentinel_os epistemic/dit_gate.py  (LIVE: pinned at 80fe8a7; evaluate() only, record mode by default)
+                              ├─ CNS chains/                        (CnsGate; CI checks out DIT main)
+                              └─ observe-perceive                   (CNS demo only, pinned at c801374; not the orchestrator chain)
 ```
 
-Apache-2.0. Provenance: `docs/PROVENANCE.md`, `docs/AUDIT_REMEDIATION.md`.
+Apache-2.0. Provenance: `docs/PROVENANCE.md`, `docs/AUDIT_REMEDIATION.md`. Design and limits: `docs/ARCHITECTURE.md`. Security: `SECURITY.md`.
 
 ## 8. Connecting to CNS (optional)
 
