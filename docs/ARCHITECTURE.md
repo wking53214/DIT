@@ -154,5 +154,11 @@ failure is not the kind a re-render can repair. Pass the stack in:
 DeterministicIntegrityTower(generator, gates=[*build_stack(rules), MyGate()])
 ```
 
+When the text holds hidden characters, the stack calls `check` once for each
+way the text can be read (see `dit.fold.readings`) and the gate must pass
+them all. A gate that needs to find something, as `CausalityGate` does, sets
+`needs_signal = True` and passes if any reading holds it; it is not
+shown the reading that puts gaps at format characters.
+
 Add a rule by building a `RuleSet` from your own mapping. Nothing in the
 engine reads a module-level pattern table.

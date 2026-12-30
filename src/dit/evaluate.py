@@ -22,7 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Sequence
 
-from .fold import fold_for_matching
+from .fold import readings
 from .gates import GSA_V13_STACK, Gate, build_stack
 from .results import GateResult, Severity
 from .rules import RuleSet, default_rules
@@ -54,6 +54,17 @@ class Evaluation:
         }
 
 
+def _check(gate: Gate, text: str) -> GateResult:
+    """One gate over every reading of the text.
+
+    A gate that looks for something forbidden must pass them all. A gate that needs a signal
+    (``needs_signal``, the causality gate) must find it in one.
+    """
+    wanted = bool(getattr(gate, "needs_signal", False))
+    results = [gate.check(copy) for copy in readings(text, format_gaps=not wanted)]
+    return next((result for result in results if bool(result.passed) is wanted), results[0])
+
+
 def run_stack(text: str, gates: Sequence[Gate]) -> tuple[GateResult, ...]:
     """Run every gate over ``text``, short-circuiting on a terminal failure.
 
@@ -62,13 +73,12 @@ def run_stack(text: str, gates: Sequence[Gate]) -> tuple[GateResult, ...]:
     already outside the evidentiary frame produces findings about text
     that will not be released either way.
     """
-    # The gates match fixed words letter for letter, so they read a folded copy: a
-    # zero-width character or a lookalike letter inside a word must not hide it.
+    # The gates match fixed words letter for letter, so they read folded copies: a
+    # hidden character or a lookalike letter inside a word must not hide it.
     # The text itself is not changed.
-    text = fold_for_matching(text)
     results: list[GateResult] = []
     for gate in gates:
-        result = gate.check(text)
+        result = _check(gate, text)
         results.append(result)
         if not result.passed and result.severity is Severity.TERMINAL:
             break
