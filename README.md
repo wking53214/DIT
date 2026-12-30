@@ -39,7 +39,7 @@ result = asyncio.run(tower.run("status"))
 print(result.status, result.parity, result.payload)   # Status.PASS 1.0 Throughput held ...
 ```
 
-**Configuration.** `TowerConfig` (`src/dit/config.py`) is a frozen object passed as `config=`; the default is `HISTORICAL` and `FAST` turns pacing off. Fields: `max_attempts` (5), `pacing_enabled`, `target_latency_ms`, `pacing_coefficient`, `pacing_seconds_per_word`, `max_pause_seconds`, `loop_scope` (`RUN` or `INSTANCE`), `loop_cache_entries`, `loop_cache_ttl_seconds`, `max_delta_chars` and `max_prompt_chars`. Bad values raise `ValueError`. The signing key comes from `DIT_STASIS_KEY` and its label from `DIT_STASIS_KEY_ID`, read only by `StasisSigner.from_env()`. The `cns` extra is pinned to CNS tag `v4.5.1` in `pyproject.toml`.
+**Configuration.** `TowerConfig` (`src/dit/config.py`) is a frozen object passed as `config=`; the default is `HISTORICAL` and `FAST` turns pacing off. Fields: `max_attempts` (5), `pacing_enabled`, `target_latency_ms`, `pacing_coefficient`, `pacing_seconds_per_word`, `max_pause_seconds`, `loop_scope` (`RUN` or `INSTANCE`), `loop_cache_entries`, `loop_cache_ttl_seconds`, `max_delta_chars` and `max_prompt_chars`. Bad values raise `ValueError`. The signing key comes from `DIT_STASIS_KEY` and its label from `DIT_STASIS_KEY_ID`, read only by `StasisSigner.from_env()`. The `cns` extra is pinned to CNS tag `v5.0.0` in `pyproject.toml`.
 
 ## 1. Pipeline Position & Role
 
