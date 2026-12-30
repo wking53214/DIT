@@ -9,9 +9,10 @@ PROVENANCE
 
 STATUS
     Quarantined. This module is the historical artifact and is NOT imported
-    by the `dit` package. The logic is as found; some comments and docstrings
-    were shortened, an unused import was dropped, and line breaks lost in the
-    PDF were restored. It carries the four
+    by the `dit` package. The behaviour is as found; some comments and
+    docstrings were shortened, an unused import was dropped, two lines were
+    reworded with the same effect, and line breaks lost in the PDF were
+    restored. It carries the four
     Must Fix defects the 2026-07-07 Tier 1 audit recorded against it:
     hardcoded HMAC key, MD5 state hashing, instance-scoped unbounded loop
     cache, and a retry prompt that discards accumulated context. Run it to
