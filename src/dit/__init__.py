@@ -53,7 +53,7 @@ from .signing import KEY_ENV_VAR, StasisSigner
 from .telemetry import Telemetry
 from .tower import CitadelProcessor, DeterministicIntegrityTower
 
-__version__ = "13.2.0"
+__version__ = "13.2.1"
 
 __all__ = [
     "AttemptRecord",

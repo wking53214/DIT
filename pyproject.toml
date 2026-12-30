@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dit"
-version = "13.2.0"
+version = "13.2.1"
 description = "Deterministic Integrity Tower: a gated, signed, ledger-sealed mediation proxy for probabilistic generators"
 requires-python = ">=3.11"
 dependencies = []
