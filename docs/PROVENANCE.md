@@ -134,7 +134,8 @@ back.
 
 ## Version
 
-`13.1.0`. The major version is the recovered engine's (`GSA v13.0`); the
-minor marks the remediation pass. This is not a claim of continuous version
+`13.2.0`. The major version is the recovered engine's (`GSA v13.0`); minor 1
+marks the remediation pass, and minor 2 the hidden-character rule and its use
+in the CNS connector. This is not a claim of continuous version
 history (there is none); it is a statement about what the code descends
 from.

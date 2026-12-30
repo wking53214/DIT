@@ -54,7 +54,7 @@ from dataclasses import replace
 from types import ModuleType
 from typing import Any, Mapping, Sequence
 
-from .evaluate import run_stack
+from .evaluate import check_gate, run_stack
 from .oscillation import state_digest
 from .gates import GSA_V13_STACK, Gate, build_stack
 from .results import GateResult, Severity, Status, TowerResult
@@ -167,8 +167,9 @@ class CnsGate:
     """A DIT gate that satisfies ``cns.gate.Gate``.
 
     Wraps any object with DIT's ``name`` and ``check(text)``. ``check`` runs
-    the wrapped gate unchanged and returns its verdict as a bound
-    ``cns.gate.GateResult`` at the OMEGA end.
+    the wrapped gate on every reading of the text, as :func:`dit.evaluate`
+    does, and returns its verdict as a ``cns.gate.GateResult`` at the OMEGA
+    end, bound to the text as given.
     """
 
     def __init__(self, inner: Gate, *, subject: str = DEFAULT_SUBJECT) -> None:
@@ -190,7 +191,7 @@ class CnsGate:
                 f"DIT gates judge text; got {type(candidate).__name__}"
             )
         return _translate(
-            self._inner.check(candidate), candidate,
+            check_gate(self._inner, candidate), candidate,
             subject=self._subject, fallback_name=self.name,
         )
 
