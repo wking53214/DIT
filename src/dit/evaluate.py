@@ -54,15 +54,22 @@ class Evaluation:
         }
 
 
-def _check(gate: Gate, text: str) -> GateResult:
+def _rank(result: object) -> int:
+    """0 for a failure, 1 for a truthy ``passed`` that is not ``True``, 2 for a pass."""
+    passed = getattr(result, "passed", None)
+    return 2 if passed is True else 1 if passed else 0
+
+
+def check_gate(gate: Gate, text: str) -> GateResult:
     """One gate over every reading of the text.
 
     A gate that looks for something forbidden must pass them all. A gate that needs a signal
-    (``needs_signal``, the causality gate) must find it in one.
+    (``needs_signal``, the causality gate) must find it in one. Returns the first of the results
+    that decide it.
     """
     wanted = bool(getattr(gate, "needs_signal", False))
     results = [gate.check(copy) for copy in readings(text, format_gaps=not wanted)]
-    return next((result for result in results if bool(result.passed) is wanted), results[0])
+    return (max if wanted else min)(results, key=_rank)
 
 
 def run_stack(text: str, gates: Sequence[Gate]) -> tuple[GateResult, ...]:
@@ -78,7 +85,7 @@ def run_stack(text: str, gates: Sequence[Gate]) -> tuple[GateResult, ...]:
     # The text itself is not changed.
     results: list[GateResult] = []
     for gate in gates:
-        result = _check(gate, text)
+        result = check_gate(gate, text)
         results.append(result)
         if not result.passed and result.severity is Severity.TERMINAL:
             break
