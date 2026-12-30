@@ -101,6 +101,8 @@ class CausalityGate(_RuleGate):
     """
 
     name = "causality"
+    #: Passes when any reading of the text holds the signal. See dit.evaluate.
+    needs_signal = True
     _required = ("causal_link", "metric_verification")
 
     def check(self, text: str) -> GateResult:
