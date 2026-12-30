@@ -42,6 +42,10 @@ on 2026-12-30; source 4 was searched, not read line by line.
   comments and docstrings were shortened and an unused import was dropped. It
   executes and reproduces the historical behaviour. The Vector 01 collapse
   comes from the bundled mock generator, which ignores the retry delta.
+- `legacy/dit_seven_layer.py`: the complete seven-layer DIT from source 7.
+  The code is as found; the PDF print lost its indentation, which was
+  restored. Its layer 4 and layer 5 failures do not stop the audit, so flagged
+  text is still sealed (`tests/test_dit_seven_layer.py`).
 - `legacy/dpr_runtime.py`: the complete Deterministic Policy Runtime from
   source 5. It executes as found. The only change from the archived text is
   the substitution of ordinary spaces for the non-breaking spaces the Takeout
@@ -76,8 +80,8 @@ requirement; the implementation is new.
 Found on 2026-12-30 and recorded so the reconstruction is not read as
 complete. None of it is implemented here.
 
-- From source 7: a check that rejects text quoting the bedrock axioms, a
-  flattery filter ("excellent point", "great work"), a filler-word filter
+- From source 7, kept as history in `legacy/dit_seven_layer.py`: a check that
+  rejects text quoting the bedrock axioms, a flattery filter ("excellent point", "great work"), a filler-word filter
   ("honestly", "certainly"), and three more emotional markers (`sad`,
   `happy`, `worry`).
 - Two other components that carry the DIT name: `DITPipeline`, a filler

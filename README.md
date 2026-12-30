@@ -58,6 +58,7 @@ Assembly of recovered GSA v13 Citadel processor + Deterministic Policy Runtime, 
 | `src/dit/` | Live tower |
 | `legacy/gsa_v13_citadel_processor.py` | Recovered engine, defects included; test control only |
 | `legacy/dpr_runtime.py` | Recovered; two documented defects; not imported by tower |
+| `legacy/dit_seven_layer.py` | Recovered; defects pinned by tests; not imported by tower |
 
 Gates (`FULL_STACK` / `GSA_V13_STACK`): Identity, Hedging, Causality, Semantic contamination, independent predicates over **raw generated text**. The default stack is GSA_V13_STACK (identity, hedging, causality); pass gates=build_stack(rules, FULL_STACK) to add the terminal semantic contamination gate. Retry with instructional delta up to a budget. `run()` returns refusal values; `run_strict()` raises (`TowerCollapse`) for the historical GSA v13 contract.
 
