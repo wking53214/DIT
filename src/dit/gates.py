@@ -121,7 +121,7 @@ class CausalityGate(_RuleGate):
 class SemanticContaminationGate(_RuleGate):
     """Epistemic stratum: an affective marker is a terminal breach.
 
-    Recovered from the later DIT gate (``HyperTestTruthProtocol``), whose
+    Recovered from the archive's DIT gate (``HyperTestTruthProtocol``), whose
     bedrock axioms are "Logic > Meaning" and "Truth > Optics". Unlike the
     three strata above, this failure is not retryable: a generator that
     reports what it feels or believes has left the evidentiary frame, and
@@ -152,7 +152,7 @@ GSA_V13_STACK: tuple[type[_RuleGate], ...] = (
     CausalityGate,
 )
 
-#: v13 plus the epistemic terminal gate recovered from the later DIT.
+#: v13 plus the epistemic terminal gate recovered from the archive.
 FULL_STACK: tuple[type[_RuleGate], ...] = GSA_V13_STACK + (SemanticContaminationGate,)
 
 

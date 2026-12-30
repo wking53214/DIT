@@ -1,7 +1,9 @@
 """``python -m dit`` -- run the historical test vectors against the tower.
 
-Vector 01 is the drift-recovery case the GSA v13.0 engine could not clear:
-its generator emits non-compliant text until the instructional delta lands.
+Vector 01 is drift recovery: its generator emits non-compliant text until
+the instructional delta lands. The v13.0 script's Vector 01 collapses only
+because its mock generator ignores the delta; the two runs do not compare the
+engines.
 Vector 02 is the immediate-compliance path. Both are run against the
 remediated tower with a ledger attached, so the output also demonstrates
 hash-chain sealing and verification.

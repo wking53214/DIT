@@ -44,11 +44,9 @@ def test_released_payload_carries_a_verifiable_signature():
 
 
 def test_drift_is_recovered_after_the_delta_lands():
-    """The case the GSA v13.0 engine could not clear.
-
-    Its retry prompt discarded accumulated context, so the generator was
-    asked the same question each time.
-    """
+    """The retry prompt carries the delta, and a generator that reads it
+    clears on attempt 2. The GSA v13.0 engine does this too; see
+    test_v13_recovers_from_drift_when_the_generator_reads_the_delta."""
     generator = scripted("I think we can optimize the pipeline.", COMPLIANT)
     result = run(tower(generator).run("status"))
     assert result.status is Status.PASS

@@ -30,9 +30,11 @@ GSA_V13_PATTERNS: Mapping[str, str] = {
     # Causal and Empirical Integrity Verification Gates.
     "causal_link": r"\b(because|due to|driven by|resulting from|caused by)\b",
     "metric_verification": r"\b\d+(\.\d+)?%|\b\d+\b",
-    # Epistemic stratum. Recovered from the later DIT gate
+    # Epistemic stratum. The three words come from the archive's DIT gate
     # (sentinel_os/epistemic/dit_gate.py, HyperTestTruthProtocol), which
     # treats an affective marker as a terminal breach rather than a retry.
+    # The archive matched them as substrings; the word boundaries and the
+    # "-s" forms are new here, so "feeling" and "hopeful" no longer match.
     "semantic_contamination": r"\b(feel|feels|hope|hopes|believe|believes)\b",
 }
 
