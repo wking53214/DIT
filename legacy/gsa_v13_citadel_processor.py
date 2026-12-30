@@ -5,11 +5,13 @@ PROVENANCE
              (Google Drive, PDF, created 2026-07-07, chat 1bbb2a96eeb60dd7)
     Second witness:
              "CLIP (Citadel Linguistic Integrity Pipeline)" (Google Doc,
-             2026-08-13) carries a byte-comparable copy of the same class.
+             2026-08-13) carries a copy of the same class with the same code.
 
 STATUS
-    Quarantined. This module is preserved verbatim as the historical
-    artifact and is NOT imported by the `dit` package. It carries the four
+    Quarantined. This module is the historical artifact and is NOT imported
+    by the `dit` package. The logic is as found; some comments and docstrings
+    were shortened, an unused import was dropped, and line breaks lost in the
+    PDF were restored. It carries the four
     Must Fix defects the 2026-07-07 Tier 1 audit recorded against it:
     hardcoded HMAC key, MD5 state hashing, instance-scoped unbounded loop
     cache, and a retry prompt that discards accumulated context. Run it to

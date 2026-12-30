@@ -23,19 +23,25 @@ All sources are in the owner's Google Drive archive.
 | # | Source | Date | What it carries |
 |---|---|---|---|
 | 1 | `System Audit: Deterministic Integrity Tower - Google Gemini.pdf` (`1P1WUCoXt76wWVdTZlnictEHK16S0dYfO`), chat `1bbb2a96eeb60dd7` | 2026-07-07 | The complete GSA v13.0 engine source, plus the Tier 1 architectural baseline audit of it. The authoritative source for both `legacy/` and `docs/AUDIT_REMEDIATION.md`. |
-| 2 | `CLIP (Citadel Linguistic Integrity Pipeline)` (Google Doc, `1H68BI_4SDLMJEqBUzLV7Bu1Ow07BS6yv-z7IOgLq4MY`) | 2026-08-13 | An independent second copy of `CitadelProcessor` and the gate classes, confirming source 1 is not a one-off transcription. Also carries the later `LinguisticComplianceGate` consolidation. |
+| 2 | `CLIP (Citadel Linguistic Integrity Pipeline)` (Google Doc, `1H68BI_4SDLMJEqBUzLV7Bu1Ow07BS6yv-z7IOgLq4MY`) | 2026-08-13 | A second copy of `CitadelProcessor` and the gate classes with the same code, confirming source 1 is not a one-off transcription. Also carries the later `LinguisticComplianceGate` consolidation. |
 | 3 | `Iceberg Architecture Dependencies and Missing Modules` (Google Doc, `1_1rmV8OH969BsCBieEJtuLKTTQAvoS-F-jUJ9tAYATg`) | 2026-08-13 | DIT as a layer of the unified Sentinel OS kernel: `sentinel_os/epistemic/dit_gate.py`, `HyperTestTruthProtocol`, the bedrock axioms, and `HashChainLedger` with its 64-zero genesis anchor. |
-| 4 | `Citadel: Linguistic Governance Engine - Google Gemini.pdf` (`1LznwGoI27fnN66k1xm_5Ypza-vR3ELW7`) | 2026-07-08 | The Citadel-era antecedent the tower grew out of. |
+| 4 | `Citadel: Linguistic Governance Engine - Google Gemini.pdf` (`1LznwGoI27fnN66k1xm_5Ypza-vR3ELW7`) | 2026-07-08 | The Citadel-era antecedent the tower grew out of. It does not use the name DIT. |
 | 5 | Gemini Apps Activity export, record `1178`, artifact `core/dpr_runtime.py` | 2026-06-19 | The Deterministic Policy Runtime: intake validation and attestation, three weeks older than the v13.0 engine. Preserved in `legacy/dpr_runtime.py`. |
 
-Two witnesses agree on the v13.0 engine (sources 1 and 2), and a third
-independent context (source 3) attests the name and the epistemic layer.
+| 6 | `What is this_ import re ... - Google Gemini.pdf` (`1FZBLFfvE7GVXU0RV0Bnrwvt-vRb64ZDV`) | 2026-07-07 | A third copy of the v13.0 engine, printed ten minutes after source 1. |
+| 7 | `Analyzing A Text Sanitization Protocol - Google Gemini.pdf` (`12d2i1N7V-v8XS6qKzamSfIkfB8EAPmq_`) | 2026-07-07 | The full seven-layer `HyperTestTruthProtocol`, whose docstring reads "Deterministic Integrity Tower (DIT) Implementation". Source 3 carries a shortened form of it. |
 
-## Recovered, verbatim
+Three copies agree on the v13.0 engine (sources 1, 2 and 6). Sources 3 and 7
+attest the name and the epistemic layer. Sources 4, 6 and 7 were first opened
+on 2026-12-30; source 4 was searched, not read line by line.
+
+## Recovered
 
 - `legacy/gsa_v13_citadel_processor.py`: the complete v13.0 engine from
-  source 1, including its simulation runner. It executes and reproduces the
-  historical behaviour, collapse included.
+  source 1, including its simulation runner. The logic is as found; some
+  comments and docstrings were shortened and an unused import was dropped. It
+  executes and reproduces the historical behaviour. The Vector 01 collapse
+  comes from the bundled mock generator, which ignores the retry delta.
 - `legacy/dpr_runtime.py`: the complete Deterministic Policy Runtime from
   source 5. It executes as found. The only change from the archived text is
   the substitution of ordinary spaces for the non-breaking spaces the Takeout
@@ -47,7 +53,8 @@ independent context (source 3) attests the name and the epistemic layer.
   ceiling, the 5-attempt budget, and the `1.0000` parity scalar.
 - `GENESIS = "0" * 64` and canonical-JSON record hashing, from source 3.
 - The `semantic_contamination` vocabulary (`feel`, `hope`, `believe`) and
-  its terminal-breach semantics, from source 3.
+  its terminal-breach semantics, from source 3. The archive matched these as
+  substrings; the word boundaries and the "-s" forms are new here.
 
 ## Reconstructed
 
@@ -63,6 +70,24 @@ requirement; the implementation is new.
 | `injection.py` | The audit's prompt-injection and prompt-bloat findings. The control-token neutralisation strategy is new. |
 | `Telemetry` | The audit's "Standardize Internal System Telemetry". |
 | `TowerConfig` profiles | New. The archive has constants, not profiles. |
+
+## In the archive, not in this package
+
+Found on 2026-12-30 and recorded so the reconstruction is not read as
+complete. None of it is implemented here.
+
+- From source 7: a check that rejects text quoting the bedrock axioms, a
+  flattery filter ("excellent point", "great work"), a filler-word filter
+  ("honestly", "certainly"), and three more emotional markers (`sad`,
+  `happy`, `worry`).
+- Two other components that carry the DIT name: `DITPipeline`, a filler
+  stripper and packet signer (`Mass_code_file.txt`,
+  `1hxokt2-IPGr3d4Xc0g7LIprdFgaBs9Ku`), and a FastAPI "DIT Ingress Node"
+  (`GSA (Governance Systems Architecture) Master Kernel`,
+  `1k9cMmCz67q_e9FOcmIAk03KbrjYwnKsDvXpXnILje0g`).
+
+The large chat exports in the archive could be read only in part, or not at
+all, so more may exist.
 
 ## Where the audit was wrong
 
@@ -134,7 +159,7 @@ back.
 
 ## Version
 
-`13.2.1`. The major version is the recovered engine's (`GSA v13.0`); minor 1
+`13.2.2`. The major version is the recovered engine's (`GSA v13.0`); minor 1
 marks the remediation pass, and minor 2 the hidden-character rule and its use
 in the CNS connector. This is not a claim of continuous version
 history (there is none); it is a statement about what the code descends

@@ -19,8 +19,11 @@ passed under.
   transaction record detectable. Detecting tail truncation or wholesale
   replacement requires comparing against a recorded head
   (`verify(expected_head=...)`); a bare walk cannot see either.
-- **Delta hardening** stops caller text impersonating the tower's own
-  control frame on retry.
+- **Delta hardening** stops caller text and generator output impersonating
+  the tower's own control frame on retry. It matches the marker as written
+  (any letter case in the caller's prompt). A look-alike spelling or hidden
+  characters inside it are not caught, and the first attempt sends the
+  caller's prompt unchanged.
 
 ## What DIT does not protect
 
