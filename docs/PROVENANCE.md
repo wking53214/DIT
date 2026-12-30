@@ -27,19 +27,22 @@ All sources are in the owner's Google Drive archive.
 | 3 | `Iceberg Architecture Dependencies and Missing Modules` (Google Doc, `1_1rmV8OH969BsCBieEJtuLKTTQAvoS-F-jUJ9tAYATg`) | 2026-08-13 | DIT as a layer of the unified Sentinel OS kernel: `sentinel_os/epistemic/dit_gate.py`, `HyperTestTruthProtocol`, the bedrock axioms, and `HashChainLedger` with its 64-zero genesis anchor. |
 | 4 | `Citadel: Linguistic Governance Engine - Google Gemini.pdf` (`1LznwGoI27fnN66k1xm_5Ypza-vR3ELW7`) | 2026-07-08 | The Citadel-era antecedent the tower grew out of. It does not use the name DIT. |
 | 5 | Gemini Apps Activity export, record `1178`, artifact `core/dpr_runtime.py` | 2026-06-19 | The Deterministic Policy Runtime: intake validation and attestation, three weeks older than the v13.0 engine. Preserved in `legacy/dpr_runtime.py`. |
-
 | 6 | `What is this_ import re ... - Google Gemini.pdf` (`1FZBLFfvE7GVXU0RV0Bnrwvt-vRb64ZDV`) | 2026-07-07 | A third copy of the v13.0 engine, printed ten minutes after source 1. |
 | 7 | `Analyzing A Text Sanitization Protocol - Google Gemini.pdf` (`12d2i1N7V-v8XS6qKzamSfIkfB8EAPmq_`) | 2026-07-07 | The full seven-layer `HyperTestTruthProtocol`, whose docstring reads "Deterministic Integrity Tower (DIT) Implementation". Source 3 carries a shortened form of it. |
+| 8 | `file_00000000faa0722f9e83f3364e024bc5.dat` (`1T7ax6y2jFgY3WKEUsBxXV-ow3NB4I099`) | not dated | A plain-text copy of the v13.0 engine, not a print, so its indentation and comments are intact. |
+| 9 | `RLCF Code Evolution Audit - Google Gemini.pdf` (`1HBi3RAvemtB9p96zCBEeqeZtyonvEXoW`), chat `ed2b0938047b4843` | 2026-07-07 | A different class, named `DeterministicIntegrityTower` and also labelled GSA v13.0. |
 
-Three copies agree on the v13.0 engine (sources 1, 2 and 6). Sources 3 and 7
-attest the name and the epistemic layer. Sources 4, 6 and 7 were first opened
-on 2026-12-30; source 4 was searched, not read line by line.
+Four copies agree on the v13.0 engine (sources 1, 2, 6 and 8). Sources 3, 7
+and 9 attest the name; sources 3 and 7 also show the epistemic layer. Sources
+4 and 6 to 9 were first opened on 2026-12-30; source 4 was searched, not read
+line by line.
 
 ## Recovered
 
 - `legacy/gsa_v13_citadel_processor.py`: the complete v13.0 engine from
-  source 1, including its simulation runner. The logic is as found; some
-  comments and docstrings were shortened and an unused import was dropped. It
+  source 1, including its simulation runner. The behaviour is as
+  found. Compared with source 8, some comments and docstrings are shorter, an
+  unused import is gone, and two lines are reworded with the same effect. It
   executes and reproduces the historical behaviour. The Vector 01 collapse
   comes from the bundled mock generator, which ignores the retry delta.
 - `legacy/dit_seven_layer.py`: the complete seven-layer DIT from source 7.
@@ -84,6 +87,9 @@ complete. None of it is implemented here.
   rejects text quoting the bedrock axioms, a flattery filter ("excellent point", "great work"), a filler-word filter
   ("honestly", "certainly"), and three more emotional markers (`sad`,
   `happy`, `worry`).
+- From source 9: a `DeterministicIntegrityTower` with six gates. Two do work
+  (redact the first person, swap a few words); the other four return the text
+  unchanged.
 - Two other components that carry the DIT name: `DITPipeline`, a filler
   stripper and packet signer (`Mass_code_file.txt`,
   `1hxokt2-IPGr3d4Xc0g7LIprdFgaBs9Ku`), and a FastAPI "DIT Ingress Node"
