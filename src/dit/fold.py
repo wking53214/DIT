@@ -1,6 +1,6 @@
 """Matching-only folding: invisible characters and lookalike letters must not hide a word from a gate.
 
-The rule for invisible characters is the one in ZTS 13.1.0 (`src/zts/invisible.py`), copied because DIT
+The rule for invisible characters is the one in ZTS 13.1.1 (`src/zts/invisible.py`), copied because DIT
 has no dependencies. Change both together.
 """
 
@@ -24,8 +24,9 @@ _LOOKALIKES = {
 }
 _WORD = re.compile(r"\w+", re.UNICODE)
 
-#: Drawn as a gap on some screens and as nothing on others: the Hangul fillers and the empty braille cell.
-BLANKS = frozenset("\u115f\u1160\u3164\uffa0\u2800")
+#: Drawn as a gap on some screens and as nothing on others: the Hangul fillers, the empty braille cell, the
+#: object placeholder, the null notehead, two blank hieroglyphs, and the line and paragraph separators.
+BLANKS = frozenset("\u115f\u1160\u3164\uffa0\u2800\ufffc\U0001d159\U00013441\U00013442\u2028\u2029")
 #: Zero-width characters that Python files under "mark": the combining joiner, Khmer inherent vowels,
 #: Mongolian selectors, variation selectors.
 _ZERO_WIDTH_MARKS = frozenset(
@@ -74,7 +75,7 @@ def visible(text: str) -> list[bool]:
 def _clean(text: str, *, blank: str = " ", gap_for: Callable[[str], bool] = lambda char: False) -> str:
     """``text`` without its hidden characters. Each one that ``gap_for`` accepts leaves a space instead."""
     return "".join(
-        blank if char in BLANKS else char if keep else " " if gap_for(char) else ""
+        (blank if char in BLANKS else char) if keep else " " if gap_for(char) else ""
         for char, keep in zip(text, visible(text), strict=True)
     )
 
