@@ -1,7 +1,7 @@
 """The DPR runtime as a control.
 
 ``legacy/dpr_runtime.py`` is a second recovered artifact from the same
-lineage, older than the v13.0 engine by about three weeks. It is preserved as
+lineage, newer than the v13.0 engine. It is preserved as
 found and, like ``legacy/gsa_v13_citadel_processor.py``, is imported by this
 suite and by nothing else.
 
@@ -110,12 +110,12 @@ def test_forensic_signature_covers_payload_and_telemetry():
 
 
 def test_signing_key_is_injected_not_embedded():
-    """The contrast with the v13 engine that succeeded it.
+    """The contrast with the v13 engine that came before it.
 
     ``CitadelProcessor`` carried ``GSA_ADAMANTIUM_CORE_STASIS_SIGNATURE_815``
-    hardcoded, which ``dit.signing`` now refuses by value. This older artifact
-    already took its key as a constructor argument, and its own ``main`` uses
-    ``secrets.token_bytes(32)``. The regression happened after it.
+    hardcoded, which ``dit.signing`` now refuses by value. This artifact takes
+    its key as a constructor argument, and its own ``main`` uses
+    ``secrets.token_bytes(32)``.
     """
     import dit.signing
 
