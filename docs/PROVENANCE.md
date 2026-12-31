@@ -24,7 +24,7 @@ a Citadel scoring module (source 13).
 ## Primary sources
 
 Sources 1 to 9 are in the owner's Google Drive archive, and their dates are the
-dates of the files. Sources 10 to 13 are chat records, dated by message, and
+dates of the files. Sources 10 to 14 are chat records, dated by message, and
 show that the code is older than those files.
 
 | # | Source | Date | What it carries |
@@ -42,11 +42,12 @@ show that the code is older than those files.
 | 11 | Gemini Apps Activity export, record `1773` | 2026-05-29 | `GSA_DIT`, a different class with the DIT name. It takes its signing key as an argument. |
 | 12 | ChatGPT export, a "code library" chat | 2026-06-04 | The earliest dated copy of the complete v13.0 engine. It already has the hard-coded key. Gemini record `1557` carries it later the same day. |
 | 13 | Copilot export, a code review chat | 2026-04-17 | A small `DeterministicIntegrityTower` labelled v13.2, which scores text and hashes it. A reply in the same chat offers a v13.3 of the scoring module, with backoff and a circuit breaker and without that class. |
+| 14 | Claude export, published with the owner's approval | 2026-06-11 | The complete v13.1 engine, the latest version found of the main engine. |
 
 Five copies agree on the v13.0 engine (sources 1, 2, 6, 8 and 12). Sources 3, 7
 and 9 attest the name; sources 3 and 7 also show the epistemic layer. Sources
 4 and 6 to 9 were first opened on 2026-12-30; source 4 was searched, not read
-line by line. Sources 10 to 13 were found on 2026-12-31.
+line by line. Sources 10 to 14 were found on 2026-12-31.
 
 ## Recovered
 
@@ -56,6 +57,11 @@ line by line. Sources 10 to 13 were found on 2026-12-31.
   unused import is gone, and two lines are reworded with the same effect. It
   executes and reproduces the historical behaviour. The Vector 01 collapse
   comes from the bundled mock generator, which ignores the retry delta.
+- `legacy/gsa_v13_1_citadel_processor.py`: the complete v13.1 engine from
+  source 14, unchanged. It repairs one v13.0 defect: loop memory is kept per
+  run, so an answer seen in an earlier run is no longer rejected. The
+  hard-coded key stays. The remediated tower also keeps loop memory per
+  transaction, so v13.1 adds nothing it lacks (`tests/test_gsa_v13_1.py`).
 - `legacy/dit_seven_layer.py`: the complete seven-layer DIT from source 7.
   The code is as found; the PDF print lost its indentation, which was
   restored. Its layer 4 and layer 5 failures do not stop the audit, so flagged
@@ -117,8 +123,8 @@ read as complete. None of it is implemented here.
 On 2026-12-31 the owner's exported ChatGPT, Claude, Copilot and Gemini chats
 were searched in full for these names. The search cannot cover what the
 exports leave out, such as Gemini replies that were never saved, and other
-Drive files that mention DIT were not all opened. The Claude export is private,
-so nothing from it is cited here.
+Drive files that mention DIT were not all opened. The Claude export is private;
+only source 14 is taken from it.
 
 ## Where the audit was wrong
 

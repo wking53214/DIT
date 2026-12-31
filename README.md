@@ -57,6 +57,7 @@ Assembly of recovered GSA v13 Citadel processor + Deterministic Policy Runtime, 
 |---|---|
 | `src/dit/` | Live tower |
 | `legacy/gsa_v13_citadel_processor.py` | Recovered engine, defects included; test control only |
+| `legacy/gsa_v13_1_citadel_processor.py` | Recovered v13.1 engine; one v13.0 defect repaired; test control only |
 | `legacy/dpr_runtime.py` | Recovered; two documented defects; not imported by tower |
 | `legacy/dit_seven_layer.py` | Recovered; defects pinned by tests; not imported by tower |
 
