@@ -26,6 +26,7 @@ GSA v13.0 contract.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import replace
 from typing import Awaitable, Callable, Sequence
@@ -41,6 +42,7 @@ from .oscillation import OscillationGuard, state_digest
 from .results import (
     AttemptRecord,
     GateResult,
+    GeneratorTimeout,
     Severity,
     Status,
     TowerCollapse,
@@ -132,10 +134,32 @@ class DeterministicIntegrityTower:
             }
         )
 
+    async def _generate(self, prompt: str) -> str:
+        """Call the generator, giving up after the configured time limit."""
+        limit = self.config.generator_timeout_seconds
+        if limit is None:
+            return await self._generator(prompt)
+        task = asyncio.ensure_future(self._generator(prompt))
+        try:
+            # asyncio.wait, not wait_for: it returns on time even if the
+            # generator ignores cancellation, and a TimeoutError raised by the
+            # generator itself passes through unchanged.
+            done, _ = await asyncio.wait({task}, timeout=limit)
+        finally:
+            if not task.done():
+                task.cancel()
+        if not done:
+            self.telemetry.emit("transaction.generator_timeout", limit_seconds=limit)
+            raise GeneratorTimeout(f"the generator did not answer within {limit} seconds")
+        return task.result()
+
     # -- public API ---------------------------------------------------
 
     async def run(self, prompt: str) -> TowerResult:
         """Drive one transaction to a verdict. Never raises on refusal.
+
+        Raises GeneratorTimeout when a generator call exceeds
+        ``config.generator_timeout_seconds``.
 
         The normalized payload is re-gated before release; a rewrite the
         gates reject is refused like any other failing attempt.
@@ -156,7 +180,7 @@ class DeterministicIntegrityTower:
         )
 
         for attempt in range(1, self.config.max_attempts + 1):
-            raw_output = await self._generator(working_prompt)
+            raw_output = await self._generate(working_prompt)
 
             digest = state_digest(raw_output)
             looped = guard.seen(digest)

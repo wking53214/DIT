@@ -32,6 +32,10 @@ class TowerConfig:
     # Retry envelope.
     max_attempts: int = 5
 
+    # How long one generator call may take before the run fails with
+    # GeneratorTimeout. None waits forever.
+    generator_timeout_seconds: float | None = 120.0
+
     # Kinetic governor. The 0.815 coefficient is the historical constant;
     # it is configuration here, not a literal buried in the governor.
     pacing_enabled: bool = True
@@ -52,6 +56,9 @@ class TowerConfig:
     def __post_init__(self) -> None:
         if self.max_attempts < 1:
             raise ValueError("max_attempts must be >= 1")
+        limit = self.generator_timeout_seconds
+        if limit is not None and not limit > 0:
+            raise ValueError("generator_timeout_seconds must be > 0, or None for no limit")
         if self.target_latency_ms < 0:
             raise ValueError("target_latency_ms must be >= 0")
         if self.max_pause_seconds < 0:

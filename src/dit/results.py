@@ -117,6 +117,14 @@ class DITError(Exception):
     """Base class for every error this package raises."""
 
 
+class GeneratorTimeout(DITError, TimeoutError):
+    """The generator did not answer within the configured time limit.
+
+    A broken generator, not a refusal of its text, so ``run`` raises this
+    instead of returning a result.
+    """
+
+
 class TowerCollapse(DITError):
     """Raised by ``run_strict`` when parity 1.0000 is unachievable.
 
