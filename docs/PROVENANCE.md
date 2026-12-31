@@ -16,9 +16,16 @@ and in the engine's own banner and terminal error:
 > `--- INITIALIZING DETERMINISTIC INTEGRITY TOWER (GSA v13.0) ---`
 > `GSA_CRITICAL_ERROR: Deterministic Integrity Tower collapsed. 1.0000 Parity unachievable.`
 
+The owner chose the name on 2026-04-14, in a Gemini chat, to replace
+"Citadel". The same day's naming list already calls the design v13.0. No
+earlier use of the name was found. The highest version label found is v13.3, on
+a Citadel scoring module (source 13).
+
 ## Primary sources
 
-All sources are in the owner's Google Drive archive.
+Sources 1 to 9 are in the owner's Google Drive archive, and their dates are the
+dates of the files. Sources 10 to 13 are chat records, dated by message, and
+show that the code is older than those files.
 
 | # | Source | Date | What it carries |
 |---|---|---|---|
@@ -26,16 +33,20 @@ All sources are in the owner's Google Drive archive.
 | 2 | `CLIP (Citadel Linguistic Integrity Pipeline)` (Google Doc, `1H68BI_4SDLMJEqBUzLV7Bu1Ow07BS6yv-z7IOgLq4MY`) | 2026-08-13 | A second copy of `CitadelProcessor` and the gate classes with the same code, confirming source 1 is not a one-off transcription. Also carries the later `LinguisticComplianceGate` consolidation. |
 | 3 | `Iceberg Architecture Dependencies and Missing Modules` (Google Doc, `1_1rmV8OH969BsCBieEJtuLKTTQAvoS-F-jUJ9tAYATg`) | 2026-08-13 | DIT as a layer of the unified Sentinel OS kernel: `sentinel_os/epistemic/dit_gate.py`, `HyperTestTruthProtocol`, the bedrock axioms, and `HashChainLedger` with its 64-zero genesis anchor. |
 | 4 | `Citadel: Linguistic Governance Engine - Google Gemini.pdf` (`1LznwGoI27fnN66k1xm_5Ypza-vR3ELW7`) | 2026-07-08 | The Citadel-era antecedent the tower grew out of. It does not use the name DIT. |
-| 5 | Gemini Apps Activity export, record `1178`, artifact `core/dpr_runtime.py` | 2026-06-19 | The Deterministic Policy Runtime: intake validation and attestation, three weeks older than the v13.0 engine. Preserved in `legacy/dpr_runtime.py`. |
+| 5 | Gemini Apps Activity export, record `1178`, artifact `core/dpr_runtime.py` | 2026-06-19 | The Deterministic Policy Runtime: intake validation and attestation. The v13.0 engine is older (source 12). Preserved in `legacy/dpr_runtime.py`. |
 | 6 | `What is this_ import re ... - Google Gemini.pdf` (`1FZBLFfvE7GVXU0RV0Bnrwvt-vRb64ZDV`) | 2026-07-07 | A third copy of the v13.0 engine, printed ten minutes after source 1. |
 | 7 | `Analyzing A Text Sanitization Protocol - Google Gemini.pdf` (`12d2i1N7V-v8XS6qKzamSfIkfB8EAPmq_`) | 2026-07-07 | The full seven-layer `HyperTestTruthProtocol`, whose docstring reads "Deterministic Integrity Tower (DIT) Implementation". Source 3 carries a shortened form of it. |
 | 8 | `file_00000000faa0722f9e83f3364e024bc5.dat` (`1T7ax6y2jFgY3WKEUsBxXV-ow3NB4I099`) | not dated | A plain-text copy of the v13.0 engine, not a print, so its indentation and comments are intact. |
 | 9 | `RLCF Code Evolution Audit - Google Gemini.pdf` (`1HBi3RAvemtB9p96zCBEeqeZtyonvEXoW`), chat `ed2b0938047b4843` | 2026-07-07 | A different class, named `DeterministicIntegrityTower` and also labelled GSA v13.0. |
+| 10 | Gemini Apps Activity export, record `2000` | 2026-04-23 | The earliest dated copy of the seven-layer `HyperTestTruthProtocol`. Its code matches source 7. |
+| 11 | Gemini Apps Activity export, record `1773` | 2026-05-29 | `GSA_DIT`, a different class with the DIT name. It takes its signing key as an argument. |
+| 12 | ChatGPT export, a "code library" chat | 2026-06-04 | The earliest dated copy of the complete v13.0 engine. It already has the hard-coded key. Gemini record `1557` carries it later the same day. |
+| 13 | Copilot export, a code review chat | 2026-04-17 | A small `DeterministicIntegrityTower` labelled v13.2, which scores text and hashes it. A reply in the same chat offers a v13.3 of the scoring module, with backoff and a circuit breaker and without that class. |
 
-Four copies agree on the v13.0 engine (sources 1, 2, 6 and 8). Sources 3, 7
+Five copies agree on the v13.0 engine (sources 1, 2, 6, 8 and 12). Sources 3, 7
 and 9 attest the name; sources 3 and 7 also show the epistemic layer. Sources
 4 and 6 to 9 were first opened on 2026-12-30; source 4 was searched, not read
-line by line.
+line by line. Sources 10 to 13 were found on 2026-12-31.
 
 ## Recovered
 
@@ -80,8 +91,8 @@ requirement; the implementation is new.
 
 ## In the archive, not in this package
 
-Found on 2026-12-30 and recorded so the reconstruction is not read as
-complete. None of it is implemented here.
+Found on 2026-12-30 and 2026-12-31, and recorded so the reconstruction is not
+read as complete. None of it is implemented here.
 
 - From source 7, kept as history in `legacy/dit_seven_layer.py`: a check that
   rejects text quoting the bedrock axioms, a flattery filter ("excellent point", "great work"), a filler-word filter
@@ -95,9 +106,19 @@ complete. None of it is implemented here.
   `1hxokt2-IPGr3d4Xc0g7LIprdFgaBs9Ku`), and a FastAPI "DIT Ingress Node"
   (`GSA (Governance Systems Architecture) Master Kernel`,
   `1k9cMmCz67q_e9FOcmIAk03KbrjYwnKsDvXpXnILje0g`).
+- From source 11: `GSA_DIT`, which refuses first-person or filler input, then
+  signs what passes. It does not check generated text.
+- From source 13: a scorer that takes points off for hedging, first person,
+  passive voice and length, then marks the text pass, review or fail.
+- A second engine labelled v13.0, from a Gemini chat late on 2026-06-04. It
+  checks the prompt as well as the output and adds flattery and filler checks,
+  but has no retry loop, no causality check and no signing.
 
-The large chat exports in the archive could be read only in part, or not at
-all, so more may exist.
+On 2026-12-31 the owner's exported ChatGPT, Claude, Copilot and Gemini chats
+were searched in full for these names. The search cannot cover what the
+exports leave out, such as Gemini replies that were never saved, and other
+Drive files that mention DIT were not all opened. The Claude export is private,
+so nothing from it is cited here.
 
 ## Where the audit was wrong
 
@@ -159,13 +180,15 @@ threshold, so `RISK_THRESHOLD_EXCEEDED` is dead code and the runtime's only
 live rejection path is its empty-input check. Read casually, the function
 appears to refuse high-risk input. It cannot.
 
-**Key handling was better here, and regressed afterwards.** This June artifact
-takes its signing key as a constructor argument and its own entrypoint
-generates one with `secrets.token_bytes(32)`. The v13.0 engine that followed
-it three weeks later carries `GSA_ADAMANTIUM_CORE_STASIS_SIGNATURE_815`
-hardcoded, the defect `dit.signing` now refuses by value. The lineage did not
-move monotonically toward better practice on this point; it moved away and
-back.
+**Key handling was better here than in the v13.0 engine.** This artifact takes
+its signing key as a constructor argument, and its own entrypoint generates one
+with `secrets.token_bytes(32)`. The v13.0 engine carries
+`GSA_ADAMANTIUM_CORE_STASIS_SIGNATURE_815` hardcoded, the defect `dit.signing`
+now refuses by value. An earlier version of this page said the v13.0 engine
+came three weeks later and that key handling had regressed. That order was
+wrong: it came from the date of a PDF. By message date, `GSA_DIT` took its key
+as an argument on 2026-05-29, the v13.0 engine hardcoded one by 2026-06-04, and
+this artifact took one as an argument again by 2026-06-19.
 
 ## Version
 
